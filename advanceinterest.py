@@ -39,8 +39,6 @@ def enterInput(labeL: str):
     return property
 
 # end of function
-
-
 if choice == "1":  # Find Simple Interest
     principal_input = enterInput("Principal")
     rate_percent_input = enterInput("Rate Percent")
@@ -173,6 +171,5 @@ else:
     print("Invalid choice.")
 
 print("\nThank you for choosing Sam's Interest Calculator. Till next time 👋")
-print("And for anyone who's name is also Sam you are highly welcome ")
 print("For anyone who finds this helpful and wants to know how i did it chat me up in the comment section.")
 

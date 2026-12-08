@@ -1,18 +1,6 @@
 import tkinter as tk
 import math
 
-def cos(x):
-    angle_rad = math.radians(float(x))
-    return math.cos(angle_rad)
-
-def sin(x):
-    angle_rad = math.radians(float(x))
-    return math.sin(angle_rad)
-
-def tan(x):
-    angle_rad = math.radians(float(x))
-    return math.tan(angle_rad)
-
 # =========================
 # Colors & styling
 bg_color = "#2b2b2b"
@@ -54,38 +42,38 @@ history.grid(row=0, column=5, rowspan=8, padx=5, pady=5, sticky="nsew")
 
 # =========================
 # Helper math functions
-def safe_sin(x):
+def safe_sin(x: int):
     return math.sin(math.radians(float(x)))
 
-def safe_cos(x):
+def safe_cos(x: int):
     return math.cos(math.radians(float(x)))
 
-def safe_tan(x):
+def safe_tan(x: int):
     return math.tan(math.radians(float(x)))
 
-def safe_sqrt(x):
+def safe_sqrt(x: int):
     print("Calculating sqrt of:", x)
     return math.sqrt(float(x))
 
-def safe_log(x):
+def safe_log(x: int):
     return math.log(float(x))
 
-def safe_abs(x):
+def safe_abs(x: int):
     return abs(float(x))
 
-def safe_factorial(x):
+def safe_factorial(x: int):
     return math.factorial(int(float(x)))
 
 # =========================
 # Memory storage
 memory = 0
 
-def set_display(text):
+def set_display(text: str):
     display.configure(state='normal')
     display_var.set(text)
     display.configure(state='readonly')
 
-def click(value):
+def click(value: str):
     current = display_var.get()
 
     functions = ["sin", "cos", "tan", "log", "abs"]
@@ -166,7 +154,7 @@ def memory_subtract():
 
 # =========================
 # Buttons
-buttons = [
+buttons: list[tuple[str, int, int | list[int]]] = [
     ('7',1,0), ('8',1,1), ('9',1,2), ('/',1,3), ('sin',1,4),
     ('4',2,0), ('5',2,1), ('6',2,2), ('*',2,3), ('cos',2,4),
     ('1',3,0), ('2',3,1), ('3',3,2), ('-',3,3), ('tan',3,4),
@@ -214,7 +202,7 @@ tk.Button(window, text="Clear History", font=("Arial",12),
 
 # =========================
 # Keyboard input
-def key_input(event):
+def key_input(event: (tk.Event[tk.Entry])) -> str | None:
     key = event.char
     
     if key in "0123456789+-*/.^":
